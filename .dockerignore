@@ -1,0 +1,8 @@
+node_modules/
+auth/
+.env
+*.log
+.git
+test/
+README.md
+SECURITY.md
