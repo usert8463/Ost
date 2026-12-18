@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OVL-MD V2 · Session ID</title>
+  <meta name="description" content="Génère la Session ID de ton bot WhatsApp OVL-MD V2 par code de pairage ou QR code.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0e1320">
+  <link rel="icon" href="/img/favicon.png" type="image/png">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="top">
+      <img src="/img/logo.webp" width="56" height="56" alt="" class="logo">
+      <div>
+        <h1>OVL-MD V2</h1>
+        <p>Récupère la Session ID de ton bot WhatsApp.</p>
+      </div>
+    </header>
+
+    <div class="tabs" role="tablist" aria-label="Méthode de connexion">
+      <button role="tab" id="tab-pair" aria-controls="panel-pair" aria-selected="true">Code de pairage</button>
+      <button role="tab" id="tab-qr" aria-controls="panel-qr" aria-selected="false" tabindex="-1">QR code</button>
+      <button role="tab" id="tab-plugins" aria-controls="panel-plugins" aria-selected="false" tabindex="-1">Plugins</button>
+    </div>
+
+    <section id="panel-pair" role="tabpanel" aria-labelledby="tab-pair">
+      <form id="pair-form" novalidate>
+        <label for="number">Ton numéro WhatsApp, avec l’indicatif du pays</label>
+        <div class="row">
+          <input id="number" name="number" inputmode="tel" autocomplete="tel" placeholder="22670000000" maxlength="20" required>
+          <button type="submit" class="primary">Obtenir le code</button>
+        </div>
+        <p class="hint">Sans le « + » ni les zéros d’appel. Le numéro n’est jamais enregistré.</p>
+      </form>
+      <div id="pair-out" aria-live="polite"></div>
+    </section>
+
+    <section id="panel-qr" role="tabpanel" aria-labelledby="tab-qr" hidden>
+      <p class="lead">Sur ton téléphone, ouvre WhatsApp, puis <b>Paramètres → Appareils connectés → Connecter un appareil</b> et scanne le QR code.</p>
+      <button id="qr-start" class="primary">Afficher le QR code</button>
+      <div id="qr-out" aria-live="polite"></div>
+    </section>
+
+    <section id="panel-plugins" role="tabpanel" aria-labelledby="tab-plugins" hidden>
+      <p class="lead">Installe un plugin depuis WhatsApp avec la commande <code>[préfixe]pgi &lt;URL&gt;</code>. Documentation : <a href="https://github.com/Ainz-devs/OVL-PLUGIN" target="_blank" rel="noopener noreferrer">OVL-PLUGIN</a>.</p>
+      <ul id="plugin-list" class="plugins"></ul>
+    </section>
+
+    <aside class="warn">
+      <b>Garde ta Session ID pour toi.</b> Quiconque la possède peut utiliser ton compte WhatsApp. Elle est chiffrée chez nous et supprimée après 7 jours sans utilisation.
+    </aside>
+
+    <footer>
+      <a href="https://github.com/Ainz-devs/OVL-MD-V2" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://chat.whatsapp.com/BP1oOMh0QvR7H3vvO9bRYK" target="_blank" rel="noopener noreferrer">Support WhatsApp</a>
+      <a href="https://t.me/ainz_45t" target="_blank" rel="noopener noreferrer">Telegram</a>
+      <span>par Ainz</span>
+    </footer>
+  </main>
+</body>
+</html>
